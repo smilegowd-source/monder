@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إبداع | المصمم الاحترافي</title>
+    <!-- خط Cairo العريض جداً -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --accent: #ff00cc;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Cairo', sans-serif; 
+            cursor: none; /* إخفاء الماوس العادي لاستخدام الدائرة المضيئة */
+        }
+
+        body { 
+            background: #000; 
+            color: white; 
+            overflow-x: hidden; 
+        }
+
+        /* دائرة الماوس المضيئة */
+        #cursor {
+            width: 25px; 
+            height: 25px; 
+            border: 2px solid var(--primary);
+            border-radius: 50%; 
+            position: fixed; 
+            pointer-events: none;
+            z-index: 9999; 
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 15px var(--primary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* فيديو الخلفية */
+        #video-bg {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            min-width: 100%; 
+            min-height: 100%;
+            z-index: -2; 
+            object-fit: cover; 
+            filter: brightness(0.4);
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 80px auto; 
+            padding: 20px; 
+        }
+
+        /* البطاقة الزجاجية - بدون 3D */
+        .glass-card {
+            background: var(--glass); 
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border); 
+            border-radius: 40px;
+            padding: 50px 30px; 
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 900; 
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary);
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* السعر */
+        .price-tag {
+            background: linear-gradient(45deg, var(--accent), #7000ff);
+            padding: 12px 35px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.4);
+        }
+
+        /* الأزرار */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 900;
+            transition: 0.3s;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: black;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+            background: white;
+            color: black;
+        }
+
+        /* شريط الآراء المتحرك */
+        .opinion-slider {
+            overflow: hidden;
+            background: rgba(0,0,0,0.4);
+            padding: 20px 0;
+            border-radius: 20px;
+            margin-top: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .opinion-track {
+            display: flex;
+            width: calc(300px * 8);
+            animation: moveLeft 25s linear infinite;
+        }
+
+        .opinion-item {
+            min-width: 280px;
+            margin: 0 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .opinion-item b { color: var(--primary); display: block; margin-top: 5px; }
+
+        @keyframes moveLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* زر كتم الصوت */
+        .sound-btn {
+            position: fixed; top: 20px; right: 20px;
+            z-index: 100; background: var(--glass);
+            border: 1px solid var(--primary);
+            color: white; width: 50px; height: 50px;
+            border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            * { cursor: auto; }
+            #cursor { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <video autoplay muted loop id="video-bg">
+        <source src="animee.mp4" type="video/mp4">
+    </video>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="ponk 2.m4a" type="audio/mpeg">
+    </audio>
+
+    <button class="sound-btn" onclick="toggleSound()">
+        <i id="soundIcon" class="fas fa-volume-up"></i>
+    </button>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1>عالم التصميم</h1>
+            <p class="subtitle">لوكو • إعلانات • متاجر</p>
+
+            <p style="opacity: 0.8; margin-bottom: 10px;">أي صورة ببالك عادي أصممها لك باحترافية</p>
+            
+            <div class="price-tag">
+                15 نجمة ⭐ أو 1 أثير 💎
+            </div>
+
+            <div class="btn-group">
+                <a href="https://t.me/iii_eeee" class="btn btn-primary">
+                    <i class="fab fa-telegram-plane"></i> تليجرام الشخصي
+                </a>
+                <a href="https://t.me/lfc_o" class="btn">
+                    <i class="fas fa-bullhorn"></i> قناة الأعمال
+                </a>
+            </div>
+
+            <!-- قسم الآراء المتحركة -->
+            <div class="opinion-slider">
+                <div class="opinion-track">
+                    <div class="opinion-item">"أفضل مصمم تعاملت معه، دقة وسرعة خيالية" <b>@user_1</b></div>
+                    <div class="opinion-item">"اللوكو طلع فخم جداً وبسعر رمزي" <b>@ahmed_dev</b></div>
+                    <div class="opinion-item">"تصاميم المتاجر عنده من كوكب آخر" <b>@store_owner</b></div>
+                    <div class="opinion-item">"تعامل راقي وشغل احترافي 10/10" <b>@moro_gfx</b></div>
+                    <!-- تكرار العناصر للحركة المستمرة -->
+                    <div class="opinion-item">"أفضل مصمم تعاملت معه، دقة وسرعة" <b>@user_1</b></div>
+                    <div class="opinion-item">"اللوكو طلع فخم جداً وبسعر رمزي" <b>@ahmed_dev</b></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // حركة دائرة الماوس
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 12 + 'px';
+            cursor.style.top = e.clientY - 12 + 'px';
+        });
+
+        // تشغيل وكتم الصوت
+        const music = document.getElementById('bgMusic');
+        const icon = document.getElementById('soundIcon');
+        
+        function toggleSound() {
+            if (music.paused) {
+                music.play();
+                icon.className = "fas fa-volume-up";
+            } else {
+                music.pause();
+                icon.className = "fas fa-volume-mute";
+            }
+        }
+
+        // تفعيل الصوت عند أول تفاعل (سياسة المتصفحات)
+        document.addEventListener('click', () => {
+            if(music.paused) music.play();
+        }, { once: true });
+    </script>
+
+</body>
+</html>
